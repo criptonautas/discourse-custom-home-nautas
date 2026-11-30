@@ -12,6 +12,10 @@
     align-items: center;
     gap: var(--space-3);
     border-radius: var(--d-border-radius-large);
+
+    @include viewport.until(sm) {
+      padding-inline: var(--space-4);
+    }
   }
 
   &__icon {
@@ -34,7 +38,7 @@
     color: var(--primary-medium);
     line-height: var(--line-height-large);
     margin: 0;
-    max-width: 50vw;
+    max-width: 600px;
 
     > :last-child {
       margin-bottom: 0;

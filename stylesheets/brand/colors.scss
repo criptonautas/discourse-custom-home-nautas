@@ -10,6 +10,13 @@
   --skills-warm-light: light-dark(#fff9e0, #2e2a14);
   --skills-surface: light-dark(#fafaf9, #34302e);
 
+  // Sunken ground for sliders on phones, the same mix as the blog's
+  // --cn-ui-sunken (community and video strips on /blog).
+  --skills-sunken: light-dark(
+    color-mix(in srgb, var(--primary) 4%, var(--secondary)),
+    color-mix(in srgb, #000 28%, var(--secondary))
+  );
+
   // Row hover. --skills-surface sits too close to the dark scheme's background
   // to register, so each side takes a step that reads against --secondary.
   --skills-hover: light-dark(var(--primary-low), var(--primary-300));

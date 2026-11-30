@@ -41,13 +41,13 @@
   // No panel chrome here: the topic cards inside bring their own surface, and a
   // frame around them showed through as a doubled background.
   &__list {
-    // Topic cards run edge to edge on mobile, as on /latest.
-    @include viewport.until(sm) {
-      margin-inline: calc(var(--space-4) * -1);
-    }
-
     .topic-list {
       margin: 0;
+
+      // Fixed, so a long row of tags scrolls inside its card instead of
+      // widening the table, and the page, past a narrow phone.
+      table-layout: fixed;
+      width: 100%;
 
       th,
       td {

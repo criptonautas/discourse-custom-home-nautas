@@ -3,6 +3,13 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-4);
+
+    // Phones: the slider sits on a sunken panel, like the strips on /blog.
+    @include viewport.until(md) {
+      padding: var(--space-5) var(--space-4);
+      border-radius: var(--d-border-radius-large);
+      background-color: var(--skills-sunken);
+    }
   }
 
   &__header {
