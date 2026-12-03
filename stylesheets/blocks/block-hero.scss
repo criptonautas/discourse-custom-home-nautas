@@ -56,6 +56,9 @@
     line-height: var(--line-height-large);
     margin: 0;
 
+    // Paragraphs read from the left even where the title and button centre.
+    text-align: start;
+
     > :last-child {
       margin-bottom: 0;
     }
