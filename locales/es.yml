@@ -1,6 +1,6 @@
 es:
   theme_metadata:
-    description: "Página de inicio personalizada al estilo Meta, con la insignia del usuario actual"
+    description: "Bloques de página de inicio personalizada al estilo Meta"
     settings:
       featured_topics_tags: "Etiquetas entre las que un miembro puede elegir en la sección de destacados. La primera es la predeterminada y es la que ven los visitantes sin cuenta."
       featured_topics_categories: "Categorías entre las que un miembro puede elegir en la sección de destacados, listadas después de las etiquetas. Las categorías a las que el visitante no tiene acceso se ocultan automáticamente."

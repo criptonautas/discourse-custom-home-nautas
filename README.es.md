@@ -25,28 +25,33 @@ cualquier otra ruta llega al router del servidor de Discourse, que solo conoce `
   lo ven solo si están en un grupo elegido en `hero_groups`, así que puede funcionar como
   banner para miembros nuevos.
 - **Temas destacados**: carrusel horizontal de tarjetas (CSS scroll-snap, sin JS). Se muestra
-  solo cuando `featured_topics_tags` o `featured_topics_categories` está configurado. Los miembros
-  eligen la fuente en un desplegable y la elección se recuerda por navegador;
-  los visitantes sin sesión siempre ven la primera. Las categorías a las que el usuario no
+  solo cuando `featured_topics_tags` o `featured_topics_categories` está configurado.
+  Tanto los miembros como los visitantes sin sesión eligen la fuente en un desplegable, y la
+  elección se recuerda por navegador; la primera es la predeterminada. Las etiquetas muestran
+  su nombre traducido cuando la localización de contenido lo tiene. Las categorías a las que el usuario no
   tiene acceso se descartan. Las tarjetas muestran el **resumen de IA** del tema en lugar del extracto
   cuando existe, salvo que el usuario haya elegido Compacto o Extractos en el
   botón de extractos/resúmenes.
 - **Lista de temas**: una sola lista, que se cambia desde un desplegable entre *Últimos*,
   *Tendencia* (`hot`) y *Lo mejor* de la semana, el mes o de siempre (`top` con un
-  periodo), abre en `topics_default_view` y se recuerda por navegador. Solo Top
+  periodo), abre en `topics_default_view` (por defecto: lo mejor de siempre) y se
+  recuerda por navegador. Solo Top
   usa periodo: Últimos ordena por actividad reciente y Hot aplica su propio decaimiento a
   la puntuación. Vuelve a Últimos cuando la vista elegida está vacía, como pasa con Hot
   hasta que Discourse puntúa los temas. Pide el doble de `featured_list_count` de una
   vez (dos páginas de entrada, así cada vista abre con el doble de temas) y nunca
-  añade más al hacer scroll: el enlace "ver todo" hace el resto.
+  añade más al hacer scroll: el enlace "ver más" hace el resto.
   Usa las tarjetas de tema de Horizon cuando está asociado a él, así que muestra los resúmenes de IA
   donde los muestre la lista de temas (`featured_list_count`).
 - **Ranking**: karma semanal, mensual o total, desde un desplegable y
-  recordado por navegador. Muestra tu propia posición cuando estás fuera del top
+  recordado por navegador; abre en mensual. Los visitantes sin sesión ven el ranking
+  mensual sin desplegable. Muestra tu propia posición cuando estás fuera del top
   `leaderboard_count`. Requiere `discourse_gamification_enabled`.
 - **Próximos eventos**: de los eventos de post de discourse-calendar. Requiere
   `calendar_enabled`.
-- **Llamado a registrarse**: para visitantes sin sesión (`cta_link`, `cta_icon`).
+- **Llamado a registrarse**: para visitantes sin sesión (`cta_link`, `cta_icon`),
+  y para los miembros con sesión de los grupos elegidos en `cta_groups` (vacío: nadie
+  con sesión).
 - **Estilo de tarjeta para la barra lateral derecha**, para que
   [discourse-right-sidebar-blocks](https://github.com/discourse/discourse-right-sidebar-blocks)
   combine con la página de inicio.

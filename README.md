@@ -25,28 +25,33 @@ any other path hits Discourse's server router, which only knows `/custom`.
   see it only if they are in a group picked in `hero_groups`, so it can run as a
   banner aimed at new members.
 - **Featured topics** — horizontal card scroller (CSS scroll-snap, no JS). Shown
-  only when `featured_topics_tags` or `featured_topics_categories` is set. Members
-  pick the source from a dropdown and the choice is remembered per browser;
-  signed-out visitors always see the first one. Categories the viewer cannot
+  only when `featured_topics_tags` or `featured_topics_categories` is set.
+  Members and signed-out visitors alike pick the source from a dropdown, and the
+  choice is remembered per browser; the first one is the default. Tags show their
+  translated name when content localization has one. Categories the viewer cannot
   access are dropped. Cards show the topic's **AI gist** instead of its excerpt
   when one exists, unless the viewer picked Compact or Excerpts on the
   excerpts/gists button.
 - **Topic list** — one list, switchable from a dropdown between *Latest*,
   *Trending now* (`hot`) and *Best of* the week, month or all time (`top` with a
-  period), opening on `topics_default_view` and remembered per browser. Only Top
+  period), opening on `topics_default_view` (default: best of all time) and
+  remembered per browser. Only Top
   takes a period: Latest orders by last activity, Hot bakes its own decay into
   the score. Falls back to latest when the chosen view is empty, which Hot is
   until Discourse has scored topics. Fetches twice `featured_list_count` in one
   go — two pages up front, so every view opens on double the topics — and never
-  appends while you scroll: the "view all" link does the rest.
+  appends while you scroll: the "view more" link does the rest.
   Rendered with Horizon's topic cards when attached to it, so it carries AI gists
   wherever the topic list does (`featured_list_count`).
 - **Leaderboard** — weekly, monthly or total karma, switchable from a dropdown and
-  remembered per browser. Shows your own position when you are outside the top
+  remembered per browser; it opens on monthly. Signed-out visitors get the
+  monthly board with no dropdown. Shows your own position when you are outside the top
   `leaderboard_count`. Needs `discourse_gamification_enabled`.
 - **Upcoming events** — from discourse-calendar's post events. Needs
   `calendar_enabled`.
-- **Sign-up call to action** — for signed-out visitors (`cta_link`, `cta_icon`).
+- **Sign-up call to action** — for signed-out visitors (`cta_link`, `cta_icon`),
+  plus signed-in members of the groups picked in `cta_groups` (empty: nobody
+  signed in).
 - **Right-sidebar card treatment**, so
   [discourse-right-sidebar-blocks](https://github.com/discourse/discourse-right-sidebar-blocks)
   matches the homepage.

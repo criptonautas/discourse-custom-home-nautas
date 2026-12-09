@@ -1,6 +1,6 @@
 en:
   theme_metadata:
-    description: "Meta-styled custom homepage with current-user avatar badge"
+    description: "Meta-style custom homepage blocks"
     settings:
       featured_topics_tags: "Tags a member can pick between in the featured section. The first one is the default and is what signed-out visitors see."
       featured_topics_categories: "Categories a member can pick between in the featured section, listed after the tags. Categories the viewer cannot access are hidden automatically."
